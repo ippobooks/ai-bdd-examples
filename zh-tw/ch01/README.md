@@ -10,6 +10,14 @@
 
 JavaScript 檔只收錄第 1.4 節的步驟定義示意，省略了傳送通知的函式和測試環境，無法單獨執行。
 
+### 在 VS Code 裡試試看
+
+安裝 [Cucumber for VS Code](https://marketplace.visualstudio.com/items?itemName=CucumberOpen.cucumber-official) 後，用 VS Code 的「開啟資料夾」開啟 `ch01`，就可以開始練習。你也可以開啟整個隨書範例專案或 `zh-tw` 目錄。如果只下載第 1 章，記得一併下載 `ch01/.vscode/settings.json`。
+
+1. 開啟 `payments.feature`，找到第二個情境「同一筆付款成功通知被重送」。範例只提供這個情境的 `Given` 和 `When` 兩個步驟定義。其他步驟出現 `Undefined step` 是正常的。
+2. 把游標放在 `When` 這一行的「再次傳送」上，按 F12，看看編輯器會帶你到 `payments.steps.js` 的哪一行。
+3. 回到 `payments.feature`，把「再次傳送」改成「重送」。看看這一行是否也出現 `Undefined step`，再復原剛才的修改。
+
 ## 退款後又買了同一本書
 
 對照 [refunds.feature](refunds.feature) 的第一個和最後一個情境。假設兩位讀者都在購書後七日內申請退款，只有其中一位曾經對這本書使用過七日閱讀滿意保證。兩人的申請結果會有什麼不同？
