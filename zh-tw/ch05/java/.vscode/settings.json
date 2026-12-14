@@ -1,8 +1,0 @@
-{
-    "cucumber.features": [
-        "src/test/resources/**/*.feature"
-    ],
-    "cucumber.glue": [
-        "src/test/java/**/*.java"
-    ]
-}
