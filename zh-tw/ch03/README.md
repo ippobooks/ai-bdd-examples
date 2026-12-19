@@ -7,8 +7,8 @@
 ## 先自己核對一次
 
 1. 開啟 [book-access.feature](book-access.feature)，讀過 `Background`，再把 `Examples` 裡的「已下架」和「停止存取」兩列分別代入 `Scenario Outline`。這次只看讀者 B 的預期結果。
-2. 開啟 [book-operating-status.test.ts](book-operating-status.test.ts)，找到「片段二」。每次呼叫 `change` 時，第二個參數就是變更後的狀態。`unlisted` 表示已下架，`access_stopped` 表示停止存取。
-3. 逐一查看片段二的 `expect`。當時書籍處於哪一種狀態？程式檢查的是建立新訂單（`checkout`），還是兌換優惠碼（`redeem_book_coupon`）？
+2. 開啟 [book-operating-status.test.ts](book-operating-status.test.ts)，找到「片段二」。每次呼叫 `change` 時，第二個參數是要改成的狀態。`unlisted` 表示已下架，`access_stopped` 表示停止存取。
+3. 先假設兩次呼叫 `change` 都成功了。從片段二的每個 `expect` 往前找最近一次呼叫 `change` 的地方。當時書籍處於哪一種狀態？程式檢查的是建立新訂單（`checkout`），還是兌換優惠碼（`redeem_book_coupon`）？
 
 ## 再請 AI 核對
 
