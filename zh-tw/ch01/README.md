@@ -34,7 +34,25 @@ npx vitest@5.0.3 run payment.test.js
 
 1. 開啟 `payments.feature`，找到第二個情境「同一筆付款成功通知被重送」。範例只提供這個情境的 `Given` 和 `When` 兩個步驟定義。其他步驟出現 `Undefined step` 是正常的。
 2. 把游標放在 `When` 這一行的「再次傳送」上，按 F12，看看編輯器會帶你到 `payments.steps.js` 的哪一行。
-3. 回到 `payments.feature`，把「再次傳送」改成「重送」。看看這一行是否也出現 `Undefined step`，再復原剛才的修改。
+3. 回到 `payments.feature`，把「再次傳送」改成「重送」並儲存。看看這一行是否也出現 `Undefined step`，再改回「再次傳送」並儲存，確認 F12 又能帶你找到原來的函式。
+
+#### 按 F12 找不到步驟定義時
+
+如果第二個情境的 `Given` 和 `When` 都出現 `Undefined step`，可以依序檢查下面幾項。
+
+1. **開啟的資料夾**。單獨開啟 `ch01` 時，VS Code 不會載入上層資料夾的工作區設定。確認 `ch01` 裡有 [.vscode/settings.json](.vscode/settings.json)。
+2. **檔案搜尋範圍**。`cucumber.features` 裡的 `**/*.feature` 應該找得到 `payments.feature`，`cucumber.glue` 裡的 `**/*.steps.js` 應該找得到 `payments.steps.js`。如果自己的專案還有名為 `steps.mjs` 的步驟定義檔，可以把 `"**/steps.mjs"` 加進 `cucumber.glue` 陣列，保留原有的搜尋模式。
+3. **步驟文字**。對照 [payments.feature](payments.feature) 和 [payments.steps.js](payments.steps.js)，確認 `When` 後面的文字和函式的第一個參數完全相同。儲存檔案後，如果提示還沒更新，從命令選擇區執行 `Developer: Reload Window`，再試一次 F12。
+
+#### 試試看，改變搜尋範圍會怎樣？
+
+先用 VS Code 單獨開啟 `ch01`，確認 F12 能找到第二個情境的 `Given` 和 `When`。這次保留規格和程式碼，只改擴充套件的設定。
+
+1. 在 `.vscode/settings.json` 裡，把 `cucumber.glue` 的值暫時改成 `["features/**/*.js"]`，儲存後執行 `Developer: Reload Window`。
+2. 回到 `payments.feature`，再試一次 F12。這兩個步驟都應該會出現 `Undefined step`，因為 `ch01` 底下沒有 `features` 目錄。
+3. 將 `cucumber.glue` 還原為 `["**/*.steps.js"]`，儲存並重新載入視窗，確認兩個步驟都能跳回原來的定義。
+
+其他搜尋模式可以參考 [Cucumber 擴充套件的設定文件](https://github.com/cucumber/vscode#cucumberglue)。
 
 ## 退款後又買了同一本書
 
