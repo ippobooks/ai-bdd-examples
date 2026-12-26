@@ -17,12 +17,12 @@ Feature: Payments and purchase entitlements
     When the provider resends the same payment confirmation
     Then the order should remain paid
     And the system should have just one matching payment event
-    And the order should still account for just one entitlement
+    And the order should still have just one entitlement
 
   Scenario: The payment notification has an invalid signature
     Given a reader has an order awaiting payment
     And the reader has no entitlement to the book yet
-    When Ippo Books receives a payment confirmation with a bad signature
+    When Ippo Books gets a payment confirmation with an invalid signature
     Then the order should still be awaiting payment
     And the reader should receive no entitlement to the book
 

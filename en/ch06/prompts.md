@@ -43,11 +43,10 @@ the answers open for us.
 ## Draft a specification
 
 ```text
-Write [confirmed examples] as Gherkin scenarios using English keywords
-and descriptions. Use Given for essential preconditions, When for what
-happens, and Then for verifiable results. Keep the terminology of
-[existing specification]. List open questions separately after the
-draft.
+Write [confirmed examples] as Gherkin scenarios in clear English. Use
+Given for essential preconditions, When for what happens, and Then for
+verifiable results. Keep the terminology of [existing specification].
+List open questions separately after the draft.
 
 If itâ€™s hard to decide which preconditions to include, work backward
 from the expected result. Which action triggers it? What must hold
@@ -64,7 +63,7 @@ details could we remove without affecting the decision? Give your
 reasons first and wait for us to confirm before rewriting.
 ```
 
-The **BRIEF** principles in Section 2.3 come from *Effective Behavior-Driven Development*. Give AI the following table along with the draft and ask it to flag changes under each principle, or pick one to check yourself.
+The **BRIEF** principles in Section 2.3 come from *Effective Behavior-Driven Development*. Give AI the following table along with the draft and ask it to point out what needs changing under each principle, or pick one to check yourself.
 
 | BRIEF principle | Questions to ask when reviewing a scenario |
 | ----------------- | --------------------------- |
@@ -98,7 +97,7 @@ Use the following prompt when changing an existing rule. If the function doesnâ€
 Update or add tests based on [new specification]. Leave production code
 alone for now. Pick one example the old code should get wrong and
 another it should still get right after the change. Run the tests
-against the old code. At which step does a test fail? What were the
+against the old code. At which step does a test fail? What are the
 expected and actual results? If all pass, find out why.
 ```
 

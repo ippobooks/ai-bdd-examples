@@ -10,7 +10,7 @@
   the checks that failed with the expected and actual results.
 - Keep agreed specs and test expectations when changing production code.
   To change either, explain why with an example and await confirmation.
-- Report test commands run and results. Explain any inability to run.
+- Report test commands and results; explain if they couldn't run.
 - When rules change, update the related specifications, code, tests
   and design documents in the same PR.
 - Flag terms in new or changed scenarios that differ from the glossary,
