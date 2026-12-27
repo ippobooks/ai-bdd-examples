@@ -25,6 +25,6 @@ condition at a time and explain why.
 
 The original coupon applies to this book. The book is listed by
 default. Use bookStatus to specify the status of the book.
-The value unlisted means the book is off sale.
+The value unlisted means the store has stopped selling the book.
 Show us the complete rejectedCases array. No need to run the tests.
 ```

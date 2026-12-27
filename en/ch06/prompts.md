@@ -36,8 +36,8 @@ increase test coverage separately.
 Use Example Mapping to organize [discussion notes]. Start with who
 wants to do what. Group each confirmed rule with examples that
 illustrate it and the evidence for it. Which rules lack examples? Which
-questions still need someone’s input? List these separately and leave
-the answers open for us.
+questions still need someone’s input? List these separately, and don’t
+decide the answers for us.
 ```
 
 ## Draft a specification

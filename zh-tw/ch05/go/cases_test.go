@@ -37,7 +37,11 @@ func (s *caseState) closeCase(note string) {
 }
 
 func (s *caseState) verifyRefusal(reason string) error {
-	if expected := reasons[reason]; s.result != expected {
+	expected, ok := reasons[reason]
+	if !ok {
+		return fmt.Errorf("unknown refusal reason: %q", reason)
+	}
+	if s.result != expected {
 		return fmt.Errorf("expected %q, got %q", expected, s.result)
 	}
 	if s.status != s.before {

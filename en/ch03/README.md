@@ -1,14 +1,14 @@
 # Chapter 3. Ask AI to compare an examples table with tests
 
-Once a book goes off sale, Reader B, who hasn’t bought it, can neither place a new order nor redeem a coupon. If the store then suspends access, it should refuse both requests, too. Two statuses, two actions. How many combinations does the test code actually check?
+Once a book is taken off sale, Reader B, who hasn’t bought it, can neither place a new order nor redeem a coupon. If the store then suspends access, it should refuse both requests, too. Two statuses, two actions. How many combinations does the test code actually check?
 
 This is the exercise in Section 3.5 of *AI + BDD in Practice*. You need only the files in this folder. There’s no need to install a test runner or run any code.
 
 ## Check for yourself first
 
-1. Open [book-access.feature](book-access.feature). Read `Background`, then substitute the “off sale” and “access suspended” rows from `Examples` into `Scenario Outline` one at a time. Look only at the results for B.
-2. Find Excerpt 2 in [book-operating-status.test.ts](book-operating-status.test.ts). The second argument to `change` is the new status. `unlisted` means off sale and `access_stopped` means access suspended.
-3. Assume both calls to `change` succeeded. Work back from each `expect` in Excerpt 2 to the most recent call to `change`. What was the book’s status? Did the code check placing an order (`checkout`) or redeeming a coupon (`redeem_book_coupon`)?
+1. Open [book-access.feature](book-access.feature). Read `Background`, then substitute the “unlisted” and “access suspended” rows from `Examples` into `Scenario Outline` one at a time. Look only at the results for B.
+2. Find Excerpt 2 in [book-operating-status.test.ts](book-operating-status.test.ts). The second argument to `change` is the new status. The values `unlisted` and `access_stopped` correspond to “Unlisted” and “Access suspended.”
+3. Work back from each `expect` in Excerpt 2 to the most recent call to `change`. What was the book’s status? Did the code check placing an order (`checkout`) or redeeming a coupon (`redeem_book_coupon`)?
 
 ## Ask AI to check
 
@@ -21,10 +21,10 @@ All three `expect` statements in Excerpt 2 check that the operation fails becaus
 
 | Book status | Place a new order | Redeem a coupon |
 | --- | --- | --- |
-| Off sale | First `expect` | Second `expect` |
+| Unlisted | First `expect` | Second `expect` |
 | Access suspended | Third `expect` | No check found in this excerpt |
 
-After the second call to `change`, the code calls only `checkout`. The one call to `redeem_book_coupon` comes while the book is off sale. This excerpt never checks whether B can redeem a coupon after access is suspended. We can’t tell from the excerpt whether another test checks it.
+After the second call to `change`, the code calls only `checkout`. The one call to `redeem_book_coupon` comes while the book is unlisted. This excerpt never checks whether B can redeem a coupon after access is suspended. We can’t tell from the excerpt whether another test checks it.
 
 </details>
 

@@ -1,7 +1,7 @@
 // Two independent test excerpts from Section 3.5 for comparison.
 // Test setup, database setup and helpers omitted. Not runnable alone.
 //
-// book(id) creates a book that’s on sale.
+// book(id) creates a book that’s listed.
 // change(id, next, expected, reason) changes its status as an admin.
 // next is the new status, expected the previous one. reason is optional.
 
@@ -17,7 +17,7 @@ await db.exec(`
 `);
 await change('platform-book', 'access_stopped', 'listed', 'Public');
 
-// 2. The owner tries to restore it to off sale. Expect restricted.
+// 2. The owner tries to restore it to Unlisted. Expect restricted.
 const byOwner = await as('authenticated', owner, `
   select public.set_my_book_operating_status(
     'platform-book', 'unlisted', 'access_stopped', 'Fixed'

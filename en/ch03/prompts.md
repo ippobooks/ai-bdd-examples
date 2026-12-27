@@ -7,15 +7,14 @@ Give AI [book-access.feature](book-access.feature) and [book-operating-status.te
 ```text
 Compare the Scenario Outline and Examples in the Gherkin specification
 with Excerpt 2 in the test file. Look only at Reader B placing an order
-or redeeming a coupon when the book is off sale or access is suspended.
+or redeeming a coupon when the book is unlisted or access is suspended.
 
-The second argument to change is the new status. unlisted means off
-sale and access_stopped means access suspended. checkout creates an
-order and redeem_book_coupon redeems a coupon.
+The second argument to change is the new status. The values unlisted
+and access_stopped correspond to Unlisted and Access suspended.
+checkout creates an order and redeem_book_coupon redeems a coupon.
 
-Assume both calls to change succeeded. Work back from each expect to
-the most recent call to change to identify the book’s status. Then see
-which action that expect checks.
+Work back from each expect to the most recent call to change to
+identify the book’s status. Then see which action that expect checks.
 
 Make a table of the four combinations. Include the book status, action,
 expected result from the specification and matching expect code in each

@@ -13,9 +13,8 @@ change 的第二個參數是要改成的狀態。unlisted 表示已下架，
 access_stopped 表示停止存取。checkout 用來建立新訂單，
 redeem_book_coupon 用來兌換優惠碼。
 
-先假設兩次呼叫 change 都成功了。請從每個 expect 往前找
-最近一次呼叫 change 的地方，判斷當時的書籍狀態，再看這個
-expect 檢查的是哪一項操作。
+請從每個 expect 往前找最近一次呼叫 change 的地方，判斷當時的
+書籍狀態，再看這個 expect 檢查的是哪一項操作。
 
 請用表格列出四種組合，每一列包含書籍狀態、操作、規格的
 預期結果和對應的 expect 程式碼。找不到對應的檢查時，請標示

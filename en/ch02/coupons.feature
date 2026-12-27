@@ -6,7 +6,7 @@ Feature: Ebook coupons and discounts at checkout
   uses and the conditions for the coupon to be valid.
 
   Scenario: Previewing a valid coupon shows a discount without an order
-    Given an ebook lists for NT$500 and is not on sale
+    Given an ebook lists for NT$500 and sells at the regular price
     And a valid coupon GRID50 sets the checkout price at NT$250
     When a signed-in reader previews the price using lowercase grid50
     Then the reader should see NT$500 less NT$250 for a total of NT$250
@@ -27,7 +27,7 @@ Feature: Ebook coupons and discounts at checkout
     Then the order should be paid at once without a payment provider
     And the reader should get online reading and download rights at once
 
-  Scenario: A repeat request by the same reader uses no extra redemption
+  Scenario: Repeat requests by the same reader count as one use
     Given the reader used the coupon on a paid or unexpired pending order
     When the same reader submits checkout again with the same code
     Then the system should return the existing order
@@ -45,7 +45,7 @@ Feature: Ebook coupons and discounts at checkout
     When a new reader previews the price or checks out with the coupon
     Then the system should reject the coupon
 
-  Scenario: Disabled, revoked, too early, expired, wrong or unlisted book
+  Scenario: Disabled, revoked, too early, expired, wrong book, not listed
     Given a reader tries to apply a coupon to a particular ebook
     When one of these restrictions applies to the coupon or the book
     Then the system should reject the coupon
