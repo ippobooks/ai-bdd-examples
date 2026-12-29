@@ -51,7 +51,7 @@ public sealed class CaseSteps
     [When("an admin requests “Refund completed” without a note")]
     public void CloseWithoutNote() => CloseCase("   ");
 
-    [Then("^closure fails for “([^”]+)” and status is unchanged$")]
+    [Then("^the status is unchanged and the reason is “([^”]+)”$")]
     public void VerifyRefusal(string reason)
     {
         Assert.That(_result, Is.EqualTo(Reasons[reason]));

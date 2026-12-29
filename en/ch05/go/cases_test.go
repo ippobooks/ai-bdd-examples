@@ -65,7 +65,7 @@ func InitializeScenario(sc *godog.ScenarioContext) {
 		s.closeCase("   ")
 	})
 	sc.Then(
-		`^closure fails for “([^”]+)” and status is unchanged$`,
+		`^the status is unchanged and the reason is “([^”]+)”$`,
 		s.verifyRefusal,
 	)
 }

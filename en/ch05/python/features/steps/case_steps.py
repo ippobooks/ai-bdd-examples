@@ -45,7 +45,7 @@ def close_without_note(context):
     )
 
 
-@then("closure fails for “{reason}” and status is unchanged")
+@then("the status is unchanged and the reason is “{reason}”")
 def verify_refusal(context, reason):
     assert context.result == reasons[reason]
     assert context.status == context.before

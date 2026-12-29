@@ -5,10 +5,11 @@ Replace the text in brackets with your requirement, scenario, or filename. If AI
 ## Explore an existing feature
 
 ```text
-Look into [feature]. For [action], give one example the system allows
-and one it refuses. Show where the code makes that decision. Which
-rules are documented? Where can we see only what the code does today
-and still need to ask someone? Don’t change any files yet.
+Look into [feature]. Show two examples of [action], one where the
+system allows it and one where it blocks it. Show where the code makes
+that decision. Which rules are documented? Where can we see only what
+the code does today and still need to ask someone? Don’t change any
+files yet.
 ```
 
 ## Clarify a new requirement
@@ -106,9 +107,9 @@ expected and actual results? If all pass, find out why.
 ```text
 Update production code based on [confirmed specification and reasons
 for test failures]. Keep the expected results. Rerun the relevant tests
-and list which failures now pass, which still fail, and which tests
-used to pass but now fail. If you think a test is wrong, explain why
-first and wait for us to confirm.
+and list which previously failing tests now pass, which still fail,
+and which previously passing tests now fail. If you think a test is
+wrong, explain why first and wait for us to confirm.
 ```
 
 ## Check for outdated specifications
